@@ -6,9 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Cedric Miller</title>
   <meta name="description"
-    content="Projects by Cedric Miller focused on DevSecOps, Kubernetes, GitOps, CI/CD, and security engineering." />
+    content="Two independent projects by Cedric Miller: a Kubernetes and GitOps home lab traced through its Git history, and Jarvis, a workflow that decides when an automated result can be accepted." />
   <link rel="canonical" href="https://cedricmiller.dev/projects.html" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070d18" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Cedric Miller" />
+  <meta property="og:title" content="Projects | Cedric Miller" />
+  <meta property="og:description"
+    content="K3s Resume Platform, traced through its Git history, and Jarvis, explained with three worked examples." />
+  <meta property="og:url" content="https://cedricmiller.dev/projects.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/script.js"></script>
 </head>
 
 <body>
@@ -16,80 +27,568 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/">Cedric Miller</a>
+      <div class="brand-group">
+        <a class="brand" href="/">Cedric Miller</a>
+        <p class="clocks" id="clocks" hidden>
+          <span class="clock clock-visitor">Your time <span id="visitor-time"></span></span>
+          <span class="clock clock-cedric"><span class="clock-label-wide">Cedric&rsquo;s time</span><span
+              class="clock-label-narrow">Pacific time</span> <span id="cedric-time"></span></span>
+        </p>
+      </div>
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
-        <a href="/projects.html">Projects</a>
-        <a href="/resume.html">Resume</a>
-        <a href="/contact.html">Contact</a>
+        <a href="/projects.html" aria-current="page">Projects</a>
+        <a href="/resume.html">R&eacute;sum&eacute;</a>
+        <a class="nav-cta" href="/contact.html">Contact me</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="section">
-    <div class="container">
-      <h1>Projects</h1>
-
-      <article class="card">
-        <h2>K3s Resume Platform</h2>
-        <p class="meta">Inspectable DevSecOps / GitOps Delivery Project</p>
-        <p>
-          K3s Resume Platform is a public-facing FastAPI application delivered through a K3s-based GitOps workflow.
-          The project demonstrates container build and publish automation, SBOM generation, image signing, automated
-          dev environment updates through Flux image automation, and controlled production promotion by immutable
-          digest.
+  <main id="main">
+    <section class="section page-intro">
+      <div class="container">
+        <h1>Projects</h1>
+        <p class="lead">
+          Two independent projects. Each one starts from a question and shows how I answered it.
         </p>
 
-        <figure class="project-diagram">
-          <img src="/assets/k3s-delivery-flow.svg"
-            alt="Architecture diagram showing the K3s Resume Platform delivery flow from app repository to GitHub Actions, GHCR, GitOps manifests, Flux CD, the K3s cluster, and cedricmiller.dev." />
-          <figcaption>Delivery and promotion flow for the K3s Resume Platform.</figcaption>
+        <nav class="project-grid" aria-label="Projects on this page">
+          <a class="card jump-card" href="#k3s">
+            <span class="eyebrow">Kubernetes &amp; GitOps home lab</span>
+            <span class="jump-title">K3s Resume Platform</span>
+            <span class="jump-question">Why development reached build 21 while production stayed on build 16</span>
+          </a>
+          <a class="card jump-card" href="#jarvis">
+            <span class="eyebrow">Private, AI-assisted project</span>
+            <span class="jump-title">Jarvis</span>
+            <span class="jump-question">When can an automated workflow accept a result?</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================== K3s Resume Platform ===================== -->
+    <section class="section section-alt project" id="k3s" aria-labelledby="k3s-heading">
+      <div class="container">
+        <p class="eyebrow">Project one &middot; Kubernetes &amp; GitOps home lab &middot; 2026</p>
+        <h2 class="project-title" id="k3s-heading">K3s Resume Platform</h2>
+        <p class="question question-lg">Why development reached build 21 while production stayed on build 16</p>
+
+        <div class="prose">
+          <p>
+            I built a FastAPI r&eacute;sum&eacute; and RSS reader to practice releasing software in my K3s home lab. The
+            release decision: new numbered builds reach development automatically, but the lab&rsquo;s production
+            namespace changes only when I pin an image digest in Git.
+          </p>
+          <p>
+            I promoted build 16. By April 22, 2026, development pointed to build 21 and production still referenced
+            the image I had chosen.
+          </p>
+        </div>
+
+        <h3 id="k3s-timeline">Three commits tell the story</h3>
+        <ol class="timeline" aria-labelledby="k3s-timeline">
+          <li class="timeline-item">
+            <p class="timeline-date">April 15, 2026</p>
+            <p class="timeline-title">Flux records build 16 in development</p>
+            <p>The Flux bot changes the development manifest from build 15 to build 16.</p>
+            <p><a
+                href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/5c8e70fac4ae028f9adb06ec7b0d4bc52076bfb8"
+                target="_blank" rel="noopener noreferrer">View the April 15 development commit <span class="ext"
+                  aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="timeline-item timeline-item-key">
+            <p class="timeline-date">April 16, 2026</p>
+            <p class="timeline-title">Production pins the digest of build 16</p>
+            <p>I replace the digest in the production manifest with the digest of build 16.</p>
+            <p><a
+                href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/2dc0918c42c0b507bf2d9d9884a6f506ad5437a5"
+                target="_blank" rel="noopener noreferrer">View the April 16 production commit <span class="ext"
+                  aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-date">April 22, 2026</p>
+            <p class="timeline-title">Development reaches build 21</p>
+            <p>The Flux bot moves development from build 20 to build 21. Production is untouched.</p>
+            <p><a
+                href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/ad3807d0109fd58ba2f5c0669922be135782f2b0"
+                target="_blank" rel="noopener noreferrer">View the April 22 development commit <span class="ext"
+                  aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+        </ol>
+        <p class="scope-note">
+          These April 2026 commits show the intended state of my K3s homelab. Production refers to a lab namespace.
+          This portfolio is hosted separately. Dates are in UTC.
+        </p>
+
+        <article class="card callout">
+          <p class="eyebrow">Troubleshooting</p>
+          <h3>Which build is newest?</h3>
+          <p class="prose">
+            Sorting commit hashes alphabetically gave me the wrong answer to a simple question: which build is
+            newest? I kept the commit hash for tracing changes and configured Flux to compare the numeric part of
+            each build tag.
+          </p>
+          <p><a
+              href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/c7feec65f72321bc4a10d8fa719c60b6ac56f929"
+              target="_blank" rel="noopener noreferrer">View the image policy change <span class="ext"
+                aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </article>
+
+        <p class="next-project"><a href="#jarvis">Next project: Jarvis, on when to accept an automated result
+            <span aria-hidden="true">&darr;</span></a></p>
+
+        <h3 id="k3s-how">How it fits together</h3>
+        <p class="prose">Building the image, deploying it in the lab and publishing this website are separate flows.</p>
+
+        <aside class="card facts facts-wide" aria-label="K3s Resume Platform at a glance">
+          <dl class="facts-list">
+            <div>
+              <dt>Where it runs</dt>
+              <dd>A K3s cluster in my home lab</dd>
+            </div>
+            <div>
+              <dt>Application</dt>
+              <dd>FastAPI r&eacute;sum&eacute; page and RSS reader, in Docker</dd>
+            </div>
+            <div>
+              <dt>Build and publish</dt>
+              <dd>GitHub Actions, Syft, Trivy, Cosign, GHCR</dd>
+            </div>
+            <div>
+              <dt>Deploy</dt>
+              <dd>Flux CD, with production pinned by image digest</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <figure class="diagram diagram-wide">
+          <picture>
+            <source media="(min-width: 1200px)" srcset="/assets/k3s-delivery-flow.svg" width="1116" height="682" />
+            <img src="/assets/k3s-delivery-flow-narrow.svg" width="360" height="1766" loading="lazy"
+              alt="Diagram of three separate flows: application delivery in GitHub Actions, deployment in the home lab with Flux, and publication of this website. The same steps are written out in the sections below." />
+          </picture>
+          <figcaption>Delivery, lab deployment and website publication for the K3s Resume Platform.</figcaption>
         </figure>
 
+        <details class="disclosure diagram-phone">
+          <summary>Show the delivery diagram</summary>
+          <figure class="diagram">
+            <img src="/assets/k3s-delivery-flow-narrow.svg" width="360" height="1766" loading="lazy"
+              alt="Diagram of three separate flows: application delivery in GitHub Actions, deployment in the home lab with Flux, and publication of this website. The same steps are written out in the sections below." />
+          </figure>
+        </details>
 
-        <h3>What This Project Proves</h3>
-        <ul class="clean-list">
-          <li>Public FastAPI application serving resume and RSS aggregation pages</li>
-          <li>Dockerized runtime with health endpoints</li>
-          <li>GitHub Actions workflow for build, publish, SBOM generation, and image signing</li>
-          <li>GHCR image distribution for deployment artifacts</li>
-          <li>Flux-based GitOps automation for dev image updates</li>
-          <li>Production deployment pinned to immutable image digests</li>
-          <li>Evidence-backed operational proof links for each implemented control</li>
-        </ul>
+        <div class="flow-text">
+          <details class="disclosure" id="flow-1">
+            <summary><span class="flow-num" aria-hidden="true">1</span> Application delivery, step by step</summary>
+            <p class="meta">GitHub Actions, on each push to main</p>
+            <ol>
+              <li>Build the image on the runner. Nothing is published yet.</li>
+              <li>Syft writes an SPDX inventory of the image, kept with the workflow run.</li>
+              <li>Trivy reports high and critical findings. Both scans ignore issues that have no fix yet.</li>
+              <li>Fixable critical finding? <strong>Yes &rarr; stop.</strong> The job fails and nothing is pushed.
+                <strong>No &rarr; push.</strong></li>
+              <li>Push the image to GHCR, tagged with the commit hash and a build number.</li>
+              <li>After the image is pushed, the workflow resolves its digest and runs Cosign. The lab deployment
+                does not independently check that signature.</li>
+            </ol>
+          </details>
 
-        <h3>Delivery Flow</h3>
-        <ul class="clean-list">
-          <li>1. Application code is committed to the app repository.</li>
-          <li>2. GitHub Actions builds the container image and publishes it to GHCR.</li>
-          <li>3. The workflow generates an SPDX SBOM for the image.</li>
-          <li>4. The image is signed with Cosign using keyless signing.</li>
-          <li>5. Flux image automation updates the dev GitOps manifest to the new image.</li>
-          <li>6. Production is promoted separately through a digest-pinned GitOps manifest update.</li>
-        </ul>
+          <details class="disclosure" id="flow-2">
+            <summary><span class="flow-num" aria-hidden="true">2</span> Lab deployment, step by step</summary>
+            <p class="meta">Flux CD on a K3s home lab</p>
+            <ol>
+              <li><strong>Development, automatic.</strong> Flux finds a higher build number, commits a one-line
+                change to the development manifest, and the cluster reconciles to it.</li>
+              <li><strong>Production, chosen by hand.</strong> I choose a build, pin its sha256 digest in the
+                production manifest, and the cluster reconciles to that digest.</li>
+            </ol>
+            <p class="meta">Nothing is promoted from development to production automatically.</p>
+          </details>
 
-        <h3>Implemented Controls &amp; Evidence</h3>
-        <p>
-          Implemented controls include SBOM generation, image signing, immutable production promotion by digest,
-          and GitOps-based separation between delivery and deployment state. The Operational Proof panel links each
-          implemented claim to concrete evidence such as workflow runs, SBOM artifacts, GitOps commit history for
-          dev updates, and the exact production promotion commit.
+          <details class="disclosure" id="flow-3">
+            <summary><span class="flow-num" aria-hidden="true">3</span> Website publication, step by step</summary>
+            <p class="meta">A static portfolio, separate from the lab</p>
+            <p>
+              I choose dated examples from the repositories and edit them into the site by hand. A workflow used to
+              prepare proposed updates to the proof data after successful builds. I switched it off in December 2026.
+            </p>
+            <p class="meta">This website does not route traffic to the lab.</p>
+          </details>
+        </div>
+
+        <!-- Maintenance: the five entries below (and their short versions on index.html) are curated and dated by hand.
+             They do not read assets/proof.json, and nothing updates either one automatically. When an entry changes,
+             update the date, the text and the source link together in proof.json and both pages. -->
+        <h3 id="evidence">The evidence, entry by entry</h3>
+        <p class="prose">
+          Each entry names what its source shows and where that stops. Workflow links point to the file at one
+          commit, so they keep showing the same lines.
         </p>
 
-        <h3>What Is Not Claimed</h3>
-        <p>
-          This project does not currently claim verified Kubernetes admission policy enforcement because that evidence
-          is not implemented in the repository. Unsupported claims were removed from the public proof panel to keep
-          the project accurate and defensible.
-        </p>
-      </article>
-    </div>
+        <div class="evidence-list">
+          <article class="card evidence" id="evidence-pipeline">
+            <h4>Build and scan workflow</h4>
+            <p class="proof-date">Workflow file as of April 22, 2026 (UTC)</p>
+            <p>
+              Build, inventory, scan, then push. One Trivy step fails the job on a critical vulnerability that already
+              has a fix, so that image is never pushed.
+            </p>
+<p class="limits"><strong>What this shows:</strong> how the workflow is configured, not the result of
+              a particular run.</p>
+            <ul class="link-list">
+              <li><a
+                  href="https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L45-L104"
+                  target="_blank" rel="noopener noreferrer">View build and publish workflow <span class="ext"
+                    aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </li>
+              <li><a
+                  href="https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L71-L80"
+                  target="_blank" rel="noopener noreferrer">View scan gate <span class="ext"
+                    aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card evidence" id="evidence-sbom">
+            <h4>Software inventory</h4>
+            <p class="proof-date">Workflow file as of April 22, 2026 (UTC)</p>
+            <p>Syft writes an SPDX list of what the image contains and saves it with the workflow run.</p>
+<p class="limits"><strong>What this shows:</strong> the generation step only. It does not offer an
+              inventory file to download.</p>
+            <ul class="link-list">
+              <li><a
+                  href="https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L52-L58"
+                  target="_blank" rel="noopener noreferrer">View SBOM generation step <span class="ext"
+                    aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card evidence" id="evidence-image-signing">
+            <h4>Image signing</h4>
+            <p class="proof-date">Workflow file as of April 22, 2026 (UTC)</p>
+            <p>
+              After the image is pushed, the workflow resolves its digest and runs Cosign with the workflow&rsquo;s own
+              GitHub Actions identity. No signing key is stored.
+            </p>
+<p class="limits"><strong>What this shows:</strong> how signing is configured. The lab deployment does not
+              independently check that signature.</p>
+            <ul class="link-list">
+              <li><a
+                  href="https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L97-L104"
+                  target="_blank" rel="noopener noreferrer">View digest signing step <span class="ext"
+                    aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card evidence" id="evidence-dev-auto-update">
+            <h4>Development update</h4>
+            <p class="proof-date">Git change on April 22, 2026 (UTC)</p>
+            <p>
+              When build 21 appeared, Flux committed a one-line change to the development manifest, from build 20 to
+              build 21. The Flux bot authored it, not me.
+            </p>
+<p class="limits"><strong>What this shows:</strong> one recorded change. It does not describe what the
+              lab is running today.</p>
+            <ul class="link-list">
+              <li><a
+                  href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/ad3807d0109fd58ba2f5c0669922be135782f2b0"
+                  target="_blank" rel="noopener noreferrer">View development manifest update <span class="ext"
+                    aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card evidence" id="evidence-prod-promotion">
+            <h4>Production promotion</h4>
+            <p class="proof-date">Git change on April 16, 2026 (UTC)</p>
+            <p>
+              I chose build 16 and committed its sha256 digest to the production-namespace manifest, replacing the
+              digest that was pinned before.
+            </p>
+<p class="limits"><strong>What this shows:</strong> the exact promotion change. A digest identifies
+              one image, so a later push to the registry cannot change what this manifest points to.</p>
+            <ul class="link-list">
+              <li><a
+                  href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/2dc0918c42c0b507bf2d9d9884a6f506ad5437a5"
+                  target="_blank" rel="noopener noreferrer">View production digest promotion <span class="ext"
+                    aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="policy-card">
+          <article class="card">
+            <h3>Image policies for production</h3>
+            <p>
+              I wrote Kyverno policies for the lab&rsquo;s production namespace to require image digests and reject
+              the latest tag. I also investigated how those checks affected deployments and pod cleanup.
+            </p>
+            <p class="limits">The link shows the policy definitions in Git. It is not a live test of a running
+              cluster.</p>
+            <p><a
+                href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops/tree/ad3807d0109fd58ba2f5c0669922be135782f2b0/clusters/my-cluster/policies/kyverno"
+                target="_blank" rel="noopener noreferrer">View Kyverno policy definitions <span class="ext"
+                  aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </article>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-secondary" href="https://github.com/ceddy-cedd/k3s-resume-platform" target="_blank"
+            rel="noopener noreferrer">Application repository <span class="ext" aria-hidden="true">&nearr;</span><span
+              class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="btn btn-secondary" href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops"
+            target="_blank" rel="noopener noreferrer">GitOps repository <span class="ext"
+              aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Jarvis ===================== -->
+    <section class="section project" id="jarvis" aria-labelledby="jarvis-heading">
+      <div class="container">
+        <p class="eyebrow">Project two &middot; Private, AI-assisted project &middot; June 2026 to present</p>
+        <h2 class="project-title" id="jarvis-heading">Jarvis</h2>
+        <p class="question question-lg">When can an automated workflow accept a result?</p>
+
+        <div class="intro-grid">
+        <div class="prose">
+          <p>
+            I directed AI-assisted development of a workflow that checks whether a reviewer and the automated tests
+            looked at the same version. I also designed checks for who can submit a task result and when a security
+            assessment needs a human decision.
+          </p>
+          <p>Jarvis is private, so there is no repository to link. The three examples use fictional values.</p>
+        </div>
+        <aside class="card facts facts-compact" aria-label="Jarvis at a glance">
+          <dl class="facts-list">
+            <div>
+              <dt>Status</dt>
+              <dd>Private, independent project</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Technical direction and design decisions, with AI-assisted development</dd>
+            </div>
+            <div>
+              <dt>Built with</dt>
+              <dd>Python, PostgreSQL, GitHub Actions</dd>
+            </div>
+            <div>
+              <dt>On this page</dt>
+              <dd>Three separate examples, not one production service</dd>
+            </div>
+          </dl>
+        </aside>
+        </div>
+
+        <!-- Example 1 -->
+        <article class="card example" id="jarvis-commit" aria-labelledby="jarvis-commit-heading">
+          <p class="eyebrow">Example one</p>
+          <h3 id="jarvis-commit-heading">Reviewing the right code</h3>
+          <div class="prose">
+            <p>
+              A merge once went through before its checks had finished. I directed AI-assisted development of a Python
+              check that compares three things: the commit the reviewer approved, the commit the GitHub Actions checks
+              ran on, and the commit about to be merged.
+            </p>
+          </div>
+
+          <div class="sim" id="commit-sim" hidden>
+            <h4 id="sim-heading">Try it: what changed after approval?</h4>
+            <p>Commit <span class="chip chip-b">B</span> is about to be merged. Commit <span
+                class="chip chip-a">A</span> is the one before it.</p>
+
+            <div class="sim-controls">
+              <fieldset>
+                <legend>The approval is</legend>
+                <label><input type="radio" name="sim-approval" value="current" checked /> <span>for commit
+                    B</span></label>
+                <label><input type="radio" name="sim-approval" value="older" /> <span>for commit A</span></label>
+                <label><input type="radio" name="sim-approval" value="missing" /> <span>missing</span></label>
+              </fieldset>
+              <fieldset>
+                <legend>The checks ran on</legend>
+                <label><input type="radio" name="sim-checked" value="current" checked /> <span>commit
+                    B</span></label>
+                <label><input type="radio" name="sim-checked" value="older" /> <span>commit A</span></label>
+              </fieldset>
+              <fieldset>
+                <legend>The checks</legend>
+                <label><input type="radio" name="sim-result" value="passed" checked /> <span>passed</span></label>
+                <label><input type="radio" name="sim-result" value="failed" /> <span>failed</span></label>
+                <label><input type="radio" name="sim-result" value="running" /> <span>are still
+                    running</span></label>
+              </fieldset>
+            </div>
+
+            <div class="sim-output" id="sim-output" role="status" aria-live="polite">
+              <p class="sim-verdict"><span class="outcome" id="sim-verdict"></span></p>
+              <ul class="sim-reasons" id="sim-reasons"></ul>
+            </div>
+          </div>
+
+          <details class="disclosure rules" data-collapse-with-script open>
+            <summary>Walkthrough and every rule</summary>
+          <ol class="steps">
+            <li>
+              <span class="step-label">Step 1</span>
+              A reviewer approves commit <span class="chip chip-a">A</span>.
+            </li>
+            <li>
+              <span class="step-label">Step 2</span>
+              Commit <span class="chip chip-b">B</span> is pushed on top of it.
+            </li>
+            <li class="step-warn">
+              <span class="step-label">Step 3</span>
+              Approval is recorded for commit <span class="chip chip-a">A</span>. Commit
+              <span class="chip chip-b">B</span> needs its own approval.
+            </li>
+          </ol>
+
+          <section class="table-wrap" aria-labelledby="decision-caption" tabindex="0">
+            <table class="decision-table">
+              <caption id="decision-caption">How the example decides</caption>
+              <thead>
+                <tr>
+                  <th scope="col">The approval</th>
+                  <th scope="col">The checks</th>
+                  <th scope="col">Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="The approval">Is for the current commit</td>
+                  <td data-label="The checks">Passed on the current commit</td>
+                  <td data-label="Outcome"><span class="outcome outcome-pass">Passes</span></td>
+                </tr>
+                <tr>
+                  <td data-label="The approval">Is for an older commit</td>
+                  <td data-label="The checks">Any result</td>
+                  <td data-label="Outcome"><span class="outcome outcome-hold">Holds</span> The code changed after it was approved.</td>
+                </tr>
+                <tr>
+                  <td data-label="The approval">Is missing</td>
+                  <td data-label="The checks">Any result</td>
+                  <td data-label="Outcome"><span class="outcome outcome-hold">Holds</span> Nobody approved this change.</td>
+                </tr>
+                <tr>
+                  <td data-label="The approval">Is for the current commit</td>
+                  <td data-label="The checks">Ran on an older commit</td>
+                  <td data-label="Outcome"><span class="outcome outcome-hold">Holds</span> The checks tested different code.</td>
+                </tr>
+                <tr>
+                  <td data-label="The approval">Is for the current commit</td>
+                  <td data-label="The checks">Failed, or still running</td>
+                  <td data-label="Outcome"><span class="outcome outcome-hold">Holds</span> The checks have not passed.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          </details>
+
+          <p class="fine-print">
+            Illustration with fictional commits. It is not a live merge control or server-enforced protection.
+          </p>
+        </article>
+
+        <!-- Example 2 -->
+        <article class="card example" id="jarvis-worker" aria-labelledby="jarvis-worker-heading">
+          <p class="eyebrow">Example two</p>
+          <h3 id="jarvis-worker-heading">Accepting a worker result</h3>
+          <div class="prose">
+            <p>
+              In a PostgreSQL prototype, a task is assigned to one worker for a limited time. I designed two checks
+              for any result that comes back: did it come from the worker that holds the assignment, and did it
+              arrive before the assignment expired? A result that fails either check is rejected.
+            </p>
+          </div>
+
+          <ol class="event-list">
+            <li class="event">
+              <span class="event-time">10:00</span>
+              <span class="event-body">A task is assigned to <strong>worker Blue</strong>. The assignment expires at
+                10:15.</span>
+            </li>
+            <li class="event event-reject">
+              <span class="event-time">10:06</span>
+              <span class="event-body"><strong>Worker Green</strong> returns a result for the task.
+                <span class="outcome outcome-hold">Rejected</span> Green does not hold the assignment.</span>
+            </li>
+            <li class="event event-reject">
+              <span class="event-time">10:21</span>
+              <span class="event-body"><strong>Worker Blue</strong> returns a result.
+                <span class="outcome outcome-hold">Rejected</span> The assignment expired six minutes ago.</span>
+            </li>
+            <li class="event event-accept">
+              <span class="event-time">Instead</span>
+              <span class="event-body">A result from Blue before 10:15 would have been
+                <span class="outcome outcome-pass">accepted</span>.</span>
+            </li>
+          </ol>
+
+          <p class="fine-print">
+            Illustrative timeline with fictional workers and times.
+          </p>
+        </article>
+
+        <!-- Example 3 -->
+        <article class="card example" id="jarvis-routing" aria-labelledby="jarvis-routing-heading">
+          <p class="eyebrow">Example three</p>
+          <h3 id="jarvis-routing-heading">Routing an assessment</h3>
+          <div class="prose">
+            <p>
+              I evaluated an AI security assessment workflow on six simulated cases. The workflow held one case for
+              a human decision before it reached the model. The other five went to the model, and all five
+              decisions matched what was expected.
+            </p>
+          </div>
+
+          <dl class="count-row">
+            <div class="count">
+              <dt>Simulated cases entered</dt>
+              <dd>6</dd>
+            </div>
+            <div class="count count-hold">
+              <dt>Held for human review before the model</dt>
+              <dd>1</dd>
+            </div>
+            <div class="count">
+              <dt>Reached the model</dt>
+              <dd>5</dd>
+            </div>
+            <div class="count count-pass">
+              <dt>Model decisions that matched the expected one</dt>
+              <dd>5</dd>
+            </div>
+          </dl>
+
+          <p class="fine-print">
+            Six simulated cases is a small test. These counts describe those six cases and nothing more.
+          </p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© Cedric Miller</p>
-      <p><a href="/contact.html">Contact</a></p>
+      <div>
+        <p class="footer-name">Cedric Miller</p>
+        <p>Security Engineer, DevSecOps &amp; Cloud Security</p>
+      </div>
+      <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:cedric7m@yahoo.com">cedric7m@yahoo.com</a></li>
+        <li><a href="https://www.linkedin.com/in/cedric-miller2020/" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/ceddy-cedd" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="/assets/CedricMillerResume.pdf">R&eacute;sum&eacute; (PDF)</a></li>
+      </ul>
+      </nav>
     </div>
   </footer>
 </body>

@@ -1,49 +1,41 @@
 {
-  "live_demo": {
-    "label": "Live Demo",
-    "status": "Ready",
-    "summary": "Public-facing FastAPI application is available for demonstration.",
-    "value": "Demo Available",
-    "url": "https://cedricmiller.dev/",
-    "source_url": "https://github.com/ceddy-cedd/k3s-resume-platform"
-  },
   "prod_promotion": {
-    "label": "Prod Promotion",
-    "status": "Digest-Pinned",
-    "summary": "Production deployment is currently pinned to an immutable digest in the prod GitOps manifest.",
+    "label": "Lab Production Promotion",
+    "status": "Recorded change",
+    "summary": "On April 16, 2026 (UTC), a Git commit pinned the digest of build 16 in the homelab's production-namespace manifest.",
     "value": "sha256:fe0b3b24a227...",
     "url": "https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/2dc0918c42c0b507bf2d9d9884a6f506ad5437a5",
     "source_url": "https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/2dc0918c42c0b507bf2d9d9884a6f506ad5437a5"
   },
   "sbom": {
-    "label": "SBOM",
-    "status": "Available",
-    "summary": "An SPDX SBOM is generated during the image build workflow.",
-    "value": "rss-api-sbom.spdx.json",
-    "url": "https://github.com/ceddy-cedd/k3s-resume-platform/actions/runs/24759285016",
-    "source_url": "https://github.com/ceddy-cedd/k3s-resume-platform/actions/runs/24759285016"
+    "label": "Software Inventory",
+    "status": "Configured",
+    "summary": "As of April 22, 2026 (UTC), the workflow runs Syft to write an SPDX inventory of the image. The link shows that step only.",
+    "value": "Syft SPDX step",
+    "url": "https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L52-L58",
+    "source_url": "https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L52-L58"
   },
   "image_signing": {
     "label": "Image Signing",
-    "status": "Signed",
-    "summary": "The latest image was signed with Cosign in the delivery workflow.",
-    "value": "Cosign keyless signing",
-    "url": "https://github.com/ceddy-cedd/k3s-resume-platform/actions/runs/24759285016",
-    "source_url": "https://github.com/ceddy-cedd/k3s-resume-platform/actions/runs/24759285016"
+    "status": "Configured",
+    "summary": "As of April 22, 2026 (UTC), the workflow resolves the pushed image's digest and runs Cosign. The lab deployment does not independently check that signature.",
+    "value": "Cosign keyless signing step",
+    "url": "https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L97-L104",
+    "source_url": "https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L97-L104"
   },
   "pipeline": {
-    "label": "CI/CD Pipeline",
-    "status": "Passing",
-    "summary": "Latest build, scan, publish, and signing workflow completed successfully.",
-    "value": "Run #21 \u00b7 67221b4",
-    "url": "https://github.com/ceddy-cedd/k3s-resume-platform/actions/runs/24759285016",
-    "source_url": "https://github.com/ceddy-cedd/k3s-resume-platform/actions/runs/24759285016"
+    "label": "Build and Scan Workflow",
+    "status": "Configured",
+    "summary": "As of April 22, 2026 (UTC), the workflow builds the image, scans it with Trivy and stops before push on a fixable critical finding.",
+    "value": "docker-build.yml at 67221b4",
+    "url": "https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L45-L104",
+    "source_url": "https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L45-L104"
   },
   "dev_auto_update": {
-    "label": "Dev Auto-Update",
-    "status": "Active",
-    "summary": "Flux bot updated the dev deployment manifest through GitOps image automation.",
-    "value": "Flux-managed",
+    "label": "Development Update",
+    "status": "Recorded change",
+    "summary": "On April 22, 2026 (UTC), a Flux bot commit moved the development manifest from build 20 to build 21.",
+    "value": "build-20 to build-21",
     "url": "https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/ad3807d0109fd58ba2f5c0669922be135782f2b0",
     "source_url": "https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/ad3807d0109fd58ba2f5c0669922be135782f2b0"
   }

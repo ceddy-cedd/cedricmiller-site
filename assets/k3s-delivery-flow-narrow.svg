@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1766" width="360" height="1766" role="img" aria-labelledby="t d">
+<title id="t">K3s Resume Platform: delivery, lab deployment and website publication</title>
+<desc id="d">Three separate flows. 1: GitHub Actions builds the image, writes a Syft inventory, scans with Trivy, and asks whether there is a fixable critical finding: yes stops the job, no pushes to GHCR. After the push it resolves the digest and runs Cosign, which the lab deployment does not check. 2: Flux updates the development manifest automatically from numbered build tags, while production changes only when a digest is pinned in Git by hand. 3: I choose dated examples from repository files and history and edit them by hand into the static portfolio, which is separate from the lab. Automatic synchronization was switched off in December 2026.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b5c3df"/></marker></defs>
+<rect x="0" y="0" width="360" height="1766" rx="16" fill="#0a1221"/>
+<rect x="4" y="4" width="352" height="584" rx="14" fill="#0d1526" stroke="#2a3d63" stroke-width="1.5"/>
+<circle cx="31" cy="34" r="13" fill="#65c8ff"/>
+<text x="31" y="39" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#06101a" font-weight="bold" text-anchor="middle">1</text>
+<text x="54" y="31" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#eef4ff" font-weight="bold">Application delivery</text>
+<text x="54" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">GitHub Actions, on each push to main</text>
+<rect x="18" y="66" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="32" y="89" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Build the image</text>
+<text x="32" y="107" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">On the runner. Nothing is published yet.</text>
+<line x1="180.0" y1="122" x2="180.0" y2="135" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="142" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="32" y="165" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Write an inventory with Syft</text>
+<text x="32" y="183" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">SPDX file, kept with the workflow run</text>
+<line x1="180.0" y1="198" x2="180.0" y2="211" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="218" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="32" y="241" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Scan with Trivy</text>
+<text x="32" y="259" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Reports fixable high and critical findings</text>
+<line x1="180.0" y1="274" x2="180.0" y2="287" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="294" width="324" height="54" rx="10" fill="#172440" stroke="#ffc861" stroke-width="2"/>
+<text x="32" y="317" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Fixable critical finding?</text>
+<text x="32" y="335" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Decides whether the image is pushed</text>
+<line x1="90" y1="350" x2="90" y2="403" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="100" y="382" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">No → push</text>
+<line x1="267.0" y1="350" x2="267.0" y2="364" stroke="#ffc861" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="192" y="370" width="150" height="34" rx="17" fill="#0d1526" stroke="#ffc861" stroke-width="2"/>
+<text x="267.0" y="392" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ffc861" font-weight="bold" text-anchor="middle">Yes → stop</text>
+<rect x="18" y="410" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="32" y="433" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Push to GHCR</text>
+<text x="32" y="451" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Tagged with commit hash and build number</text>
+<line x1="180.0" y1="466" x2="180.0" y2="479" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="486" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="32" y="509" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Resolve digest, then run Cosign</text>
+<text x="32" y="527" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Runs after the push. Keyless signing.</text>
+<text x="20" y="566" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb2d4">The lab deployment does not check it.</text>
+<rect x="4" y="604" width="352" height="626" rx="14" fill="#0d1526" stroke="#2a3d63" stroke-width="1.5"/>
+<circle cx="31" cy="634" r="13" fill="#65c8ff"/>
+<text x="31" y="639" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#06101a" font-weight="bold" text-anchor="middle">2</text>
+<text x="54" y="631" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#eef4ff" font-weight="bold">Lab deployment</text>
+<text x="54" y="649" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Flux CD on a K3s home lab</text>
+<rect x="18" y="666" width="324" height="54" rx="10" fill="#0d1526" stroke="#3d5a8c" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="32" y="689" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Image published in GHCR</text>
+<text x="32" y="707" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">From part 1</text>
+<text x="20" y="746" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#65c8ff" font-weight="bold">DEVELOPMENT: AUTOMATIC</text>
+<line x1="18" y1="752" x2="342" y2="752" stroke="#2a3d63" stroke-width="1"/>
+<rect x="18" y="762" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="32" y="785" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Flux finds a higher build number</text>
+<text x="32" y="803" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Compares the number in each build-N tag</text>
+<line x1="180.0" y1="818" x2="180.0" y2="831" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="838" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="32" y="861" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Flux commits the dev manifest</text>
+<text x="32" y="879" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">One-line change, authored by the Flux bot</text>
+<line x1="180.0" y1="894" x2="180.0" y2="907" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="914" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="32" y="937" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Development namespace updates</text>
+<text x="32" y="955" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">The cluster reconciles to what Git says</text>
+<text x="20" y="994" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#65c8ff" font-weight="bold">PRODUCTION: CHOSEN BY HAND</text>
+<line x1="18" y1="1000" x2="342" y2="1000" stroke="#2a3d63" stroke-width="1"/>
+<rect x="18" y="1010" width="324" height="54" rx="10" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
+<text x="32" y="1033" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I choose a build to promote</text>
+<text x="32" y="1051" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Nothing is promoted automatically</text>
+<line x1="180.0" y1="1066" x2="180.0" y2="1079" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="1086" width="324" height="54" rx="10" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
+<text x="32" y="1109" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I pin its digest in Git</text>
+<text x="32" y="1127" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">sha256 digest in the production manifest</text>
+<line x1="180.0" y1="1142" x2="180.0" y2="1155" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="1162" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="32" y="1185" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Production namespace updates</text>
+<text x="32" y="1203" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">The cluster reconciles to the pinned digest</text>
+<rect x="4" y="1246" width="352" height="426" rx="14" fill="#0d1526" stroke="#2a3d63" stroke-width="1.5"/>
+<circle cx="31" cy="1276" r="13" fill="#65c8ff"/>
+<text x="31" y="1281" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#06101a" font-weight="bold" text-anchor="middle">3</text>
+<text x="54" y="1273" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#eef4ff" font-weight="bold">Website publication</text>
+<text x="54" y="1291" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">A separate static site</text>
+<rect x="18" y="1308" width="324" height="54" rx="10" fill="#0d1526" stroke="#3d5a8c" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="32" y="1331" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Repository files and history</text>
+<text x="32" y="1349" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">From parts 1 and 2</text>
+<line x1="180.0" y1="1364" x2="180.0" y2="1377" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="1384" width="324" height="54" rx="10" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
+<text x="32" y="1407" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I choose the dated examples</text>
+<text x="32" y="1425" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Each one links to its source</text>
+<line x1="180.0" y1="1440" x2="180.0" y2="1453" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="1460" width="324" height="54" rx="10" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
+<text x="32" y="1483" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I edit the pages by hand</text>
+<text x="32" y="1501" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Reviewed before publishing</text>
+<line x1="180.0" y1="1516" x2="180.0" y2="1529" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="1536" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="32" y="1559" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Static portfolio</text>
+<text x="32" y="1577" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">cedricmiller.dev, separate from the lab</text>
+<text x="20" y="1616" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb2d4">Automatic sync switched off Dec 2026.</text>
+<text x="20" y="1650" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb2d4">The site does not route traffic to the lab.</text>
+<rect x="18" y="1690" width="34" height="16" rx="5" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
+<text x="62" y="1703" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">A person decides</text>
+<rect x="18" y="1714" width="34" height="16" rx="5" fill="#172440" stroke="#ffc861" stroke-width="2"/>
+<text x="62" y="1727" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Can stop the workflow</text>
+<rect x="18" y="1738" width="34" height="16" rx="5" fill="#172440" stroke="#3d5a8c" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="62" y="1751" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Carried over from earlier</text>
+</svg>

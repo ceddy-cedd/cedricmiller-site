@@ -1,56 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact | Cedric Miller</title>
-  <meta
-    name="description"
-    content="Contact details and professional links for Cedric Miller."
-  />
+  <meta name="description" content="Email, LinkedIn and GitHub for Cedric Miller, security engineer." />
   <link rel="canonical" href="https://cedricmiller.dev/contact.html" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070d18" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Cedric Miller" />
+  <meta property="og:title" content="Contact | Cedric Miller" />
+  <meta property="og:description" content="Email, LinkedIn and GitHub for Cedric Miller, security engineer." />
+  <meta property="og:url" content="https://cedricmiller.dev/contact.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/script.js"></script>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/">Cedric Miller</a>
+      <div class="brand-group">
+        <a class="brand" href="/">Cedric Miller</a>
+        <p class="clocks" id="clocks" hidden>
+          <span class="clock clock-visitor">Your time <span id="visitor-time"></span></span>
+          <span class="clock clock-cedric"><span class="clock-label-wide">Cedric&rsquo;s time</span><span
+              class="clock-label-narrow">Pacific time</span> <span id="cedric-time"></span></span>
+        </p>
+      </div>
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/projects.html">Projects</a>
-        <a href="/resume.html">Resume</a>
-        <a href="/contact.html">Contact</a>
+        <a href="/resume.html">R&eacute;sum&eacute;</a>
+        <a class="nav-cta" href="/contact.html" aria-current="page">Contact me</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="section">
-    <div class="container">
-      <h1>Contact</h1>
+  <main id="main">
+    <section class="section page-intro">
+      <div class="container container-narrow">
+        <h1>Contact</h1>
+        <p class="lead">Email is the fastest way to reach me.</p>
 
-      <article class="card">
-        <p>Email: <a href="mailto:cedric7m@yahoo.com">cedric7m@yahoo.com</a></p>
-        <p>GitHub: <a href="https://github.com/ceddy-cedd" rel="noopener noreferrer">github.com/ceddy-cedd</a></p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/cedric-miller2020/" rel="noopener noreferrer">linkedin.com/in/cedric-miller2020</a></p>
-      </article>
+        <article class="card contact-card">
+          <dl class="contact-list">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:cedric7m@yahoo.com">cedric7m@yahoo.com</a></dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/cedric-miller2020/"
+                  rel="noopener noreferrer">linkedin.com/in/cedric-miller2020</a></dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/ceddy-cedd" rel="noopener noreferrer">github.com/ceddy-cedd</a></dd>
+            </div>
+          </dl>
+        </article>
 
-      <article class="card">
-        <h2>Best Fit</h2>
-        <p>
-          I am most interested in DevSecOps, security engineering, cloud security, CI/CD security,
-          platform security, and production-facing roles where secure delivery and operational clarity matter.
-        </p>
-      </article>
-    </div>
+        <article class="card">
+          <h2>Writing about a role?</h2>
+          <p>
+            For a role inquiry, include the team, role and the problem you&rsquo;re hiring someone to solve.
+          </p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© Cedric Miller</p>
-      <p><a href="/resume.html">Resume</a></p>
+      <div>
+        <p class="footer-name">Cedric Miller</p>
+        <p>Security Engineer, DevSecOps &amp; Cloud Security</p>
+      </div>
+      <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:cedric7m@yahoo.com">cedric7m@yahoo.com</a></li>
+        <li><a href="https://www.linkedin.com/in/cedric-miller2020/" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/ceddy-cedd" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="/assets/CedricMillerResume.pdf">R&eacute;sum&eacute; (PDF)</a></li>
+      </ul>
+      </nav>
     </div>
   </footer>
 </body>
+
 </html>
