@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1116 682" width="1116" height="682" role="img" aria-labelledby="t d">
 <title id="t">K3s Resume Platform: delivery, lab deployment and website publication</title>
-<desc id="d">Three separate flows. 1: GitHub Actions builds the image, writes a Syft inventory, scans with Trivy, and asks whether there is a fixable critical finding: yes stops the job, no pushes to GHCR. After the push it resolves the digest and runs Cosign, which the lab deployment does not check. 2: Flux updates the development manifest automatically from numbered build tags, while production changes only when a digest is pinned in Git by hand. 3: a successful build prepares an evidence update; I review the proposed changes and choose which dated examples to publish on the static portfolio, which is separate from the lab.</desc>
+<desc id="d">Three separate flows. 1: GitHub Actions builds the image, writes a Syft inventory, scans with Trivy, and asks whether there is a fixable critical finding: yes stops the job, no pushes to GHCR. After the push it resolves the digest and runs Cosign, which the lab deployment does not check. 2: Flux updates the development manifest automatically from numbered build tags, while production changes only when a digest is pinned in Git by hand. 3: I choose dated examples from repository files and history and edit them by hand into the static portfolio, which is separate from the lab. Automatic synchronization was switched off in December 2026.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b5c3df"/></marker></defs>
 <rect x="0" y="0" width="1116" height="682" rx="16" fill="#0a1221"/>
 <rect x="10" y="10" width="352" height="626" rx="14" fill="#0d1526" stroke="#2a3d63" stroke-width="1.5"/>
@@ -76,29 +76,26 @@
 <text x="804" y="37" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#eef4ff" font-weight="bold">Website publication</text>
 <text x="804" y="55" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">A separate static site</text>
 <rect x="768" y="72" width="324" height="54" rx="10" fill="#0d1526" stroke="#3d5a8c" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="782" y="95" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Application workflow succeeds</text>
-<text x="782" y="113" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">From part 1</text>
+<text x="782" y="95" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Repository files and history</text>
+<text x="782" y="113" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">From parts 1 and 2</text>
 <line x1="930.0" y1="128" x2="930.0" y2="141" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="768" y="148" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
-<text x="782" y="171" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">A bot prepares an evidence update</text>
-<text x="782" y="189" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">A proposed change to the proof data</text>
+<rect x="768" y="148" width="324" height="54" rx="10" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
+<text x="782" y="171" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I choose the dated examples</text>
+<text x="782" y="189" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Each one links to its source</text>
 <line x1="930.0" y1="204" x2="930.0" y2="217" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="768" y="224" width="324" height="54" rx="10" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
-<text x="782" y="247" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I review the proposed changes</text>
-<text x="782" y="265" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">The bot writes only to its own branch</text>
+<text x="782" y="247" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I edit the pages by hand</text>
+<text x="782" y="265" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Reviewed before publishing</text>
 <line x1="930.0" y1="280" x2="930.0" y2="293" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="768" y="300" width="324" height="54" rx="10" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
-<text x="782" y="323" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I choose the dated examples</text>
-<text x="782" y="341" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Edited into the pages by hand</text>
-<line x1="930.0" y1="356" x2="930.0" y2="369" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="768" y="376" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
-<text x="782" y="399" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Static portfolio</text>
-<text x="782" y="417" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">cedricmiller.dev, separate from the lab</text>
-<text x="770" y="456" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb2d4">The site does not route traffic to the lab.</text>
+<rect x="768" y="300" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="782" y="323" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Static portfolio</text>
+<text x="782" y="341" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">cedricmiller.dev, separate from the lab</text>
+<text x="770" y="380" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb2d4">Automatic sync switched off Dec 2026.</text>
+<text x="770" y="414" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb2d4">The site does not route traffic to the lab.</text>
 <rect x="24" y="654" width="34" height="16" rx="5" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
 <text x="68" y="667" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">A person decides</text>
 <rect x="224" y="654" width="34" height="16" rx="5" fill="#172440" stroke="#ffc861" stroke-width="2"/>
 <text x="268" y="667" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Can stop the workflow</text>
 <rect x="459" y="654" width="34" height="16" rx="5" fill="#172440" stroke="#3d5a8c" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="503" y="667" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Carried over from part 1</text>
+<text x="503" y="667" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Carried over from earlier</text>
 </svg>

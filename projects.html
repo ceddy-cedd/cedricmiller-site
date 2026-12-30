@@ -165,7 +165,7 @@
         <figure class="diagram diagram-wide">
           <picture>
             <source media="(min-width: 1200px)" srcset="/assets/k3s-delivery-flow.svg" width="1116" height="682" />
-            <img src="/assets/k3s-delivery-flow-narrow.svg" width="360" height="1808" loading="lazy"
+            <img src="/assets/k3s-delivery-flow-narrow.svg" width="360" height="1766" loading="lazy"
               alt="Diagram of three separate flows: application delivery in GitHub Actions, deployment in the home lab with Flux, and publication of this website. The same steps are written out in the sections below." />
           </picture>
           <figcaption>Delivery, lab deployment and website publication for the K3s Resume Platform.</figcaption>
@@ -174,7 +174,7 @@
         <details class="disclosure diagram-phone">
           <summary>Show the delivery diagram</summary>
           <figure class="diagram">
-            <img src="/assets/k3s-delivery-flow-narrow.svg" width="360" height="1808" loading="lazy"
+            <img src="/assets/k3s-delivery-flow-narrow.svg" width="360" height="1766" loading="lazy"
               alt="Diagram of three separate flows: application delivery in GitHub Actions, deployment in the home lab with Flux, and publication of this website. The same steps are written out in the sections below." />
           </figure>
         </details>
@@ -211,16 +211,16 @@
             <summary><span class="flow-num" aria-hidden="true">3</span> Website publication, step by step</summary>
             <p class="meta">A static portfolio, separate from the lab</p>
             <p>
-              A successful build prepares an evidence update. I review the proposed changes and choose which dated
-              examples to publish on the site.
+              I choose dated examples from the repositories and edit them into the site by hand. A workflow used to
+              prepare proposed updates to the proof data after successful builds. I switched it off in December 2026.
             </p>
             <p class="meta">This website does not route traffic to the lab.</p>
           </details>
         </div>
 
         <!-- Maintenance: the five entries below (and their short versions on index.html) are curated and dated by hand.
-             They do not read assets/proof.json. When a change to proof.json is proposed, compare it with these entries
-             and, if it is approved, update the date, the text and the source link together in both places. -->
+             They do not read assets/proof.json, and nothing updates either one automatically. When an entry changes,
+             update the date, the text and the source link together in proof.json and both pages. -->
         <h3 id="evidence">The evidence, entry by entry</h3>
         <p class="prose">
           Each entry names what its source shows and where that stops. Workflow links point to the file at one
