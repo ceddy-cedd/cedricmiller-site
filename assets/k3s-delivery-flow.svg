@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1116 682" width="1116" height="682" role="img" aria-labelledby="t d">
 <title id="t">K3s Resume Platform: delivery, lab deployment and website publication</title>
-<desc id="d">Three separate flows. 1: GitHub Actions builds the image, writes a Syft inventory, scans with Trivy, stops on a fixable critical finding, pushes to GHCR and signs the digest with Cosign. 2: Flux updates the development manifest automatically from numbered build tags, while production changes only when a digest is pinned in Git by hand. 3: the portfolio is a separate static site; a bot prepares an evidence branch, a person reviews and merges it, and Cloudflare Pages publishes it. The site does not route traffic to the lab.</desc>
+<desc id="d">Three separate flows. 1: GitHub Actions builds the image, writes a Syft inventory, scans with Trivy, and asks whether there is a fixable critical finding: yes stops the job, no pushes to GHCR. After the push it resolves the digest and runs Cosign, which the lab deployment does not check. 2: Flux updates the development manifest automatically from numbered build tags, while production changes only when a digest is pinned in Git by hand. 3: a successful build prepares an evidence update; I review the proposed changes and choose which dated examples to publish on the static portfolio, which is separate from the lab.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b5c3df"/></marker></defs>
 <rect x="0" y="0" width="1116" height="682" rx="16" fill="#0a1221"/>
 <rect x="10" y="10" width="352" height="626" rx="14" fill="#0d1526" stroke="#2a3d63" stroke-width="1.5"/>
@@ -22,16 +22,20 @@
 <line x1="186.0" y1="280" x2="186.0" y2="293" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="24" y="300" width="324" height="54" rx="10" fill="#172440" stroke="#ffc861" stroke-width="2"/>
 <text x="38" y="323" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Fixable critical finding?</text>
-<text x="38" y="341" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Yes: the job fails here. Nothing is pushed.</text>
-<line x1="186.0" y1="356" x2="186.0" y2="369" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="24" y="376" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
-<text x="38" y="399" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Push to GHCR</text>
-<text x="38" y="417" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Tagged with commit hash and build number</text>
-<line x1="186.0" y1="432" x2="186.0" y2="445" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="24" y="452" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
-<text x="38" y="475" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Sign the image digest with Cosign</text>
-<text x="38" y="493" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Crane resolves the digest. Keyless signing.</text>
-<text x="26" y="532" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb2d4">No step verifies the signature at deploy time.</text>
+<text x="38" y="341" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Decides whether the image is pushed</text>
+<line x1="96" y1="356" x2="96" y2="409" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="106" y="388" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">No → push</text>
+<line x1="273.0" y1="356" x2="273.0" y2="370" stroke="#ffc861" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="198" y="376" width="150" height="34" rx="17" fill="#0d1526" stroke="#ffc861" stroke-width="2"/>
+<text x="273.0" y="398" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ffc861" font-weight="bold" text-anchor="middle">Yes → stop</text>
+<rect x="24" y="416" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="38" y="439" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Push to GHCR</text>
+<text x="38" y="457" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Tagged with commit hash and build number</text>
+<line x1="186.0" y1="472" x2="186.0" y2="485" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="24" y="492" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="38" y="515" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Resolve digest, then run Cosign</text>
+<text x="38" y="533" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Runs after the push. Keyless signing.</text>
+<text x="26" y="572" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb2d4">The lab deployment does not check it.</text>
 <rect x="382" y="10" width="352" height="626" rx="14" fill="#0d1526" stroke="#2a3d63" stroke-width="1.5"/>
 <circle cx="409" cy="40" r="13" fill="#65c8ff"/>
 <text x="409" y="45" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#06101a" font-weight="bold" text-anchor="middle">2</text>
@@ -76,17 +80,21 @@
 <text x="782" y="113" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">From part 1</text>
 <line x1="930.0" y1="128" x2="930.0" y2="141" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="768" y="148" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
-<text x="782" y="171" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">A bot prepares an evidence branch</text>
-<text x="782" y="189" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Proposed update to the site's proof data</text>
+<text x="782" y="171" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">A bot prepares an evidence update</text>
+<text x="782" y="189" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">A proposed change to the proof data</text>
 <line x1="930.0" y1="204" x2="930.0" y2="217" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="768" y="224" width="324" height="54" rx="10" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
-<text x="782" y="247" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I review the change and merge it</text>
+<text x="782" y="247" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I review the proposed changes</text>
 <text x="782" y="265" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">The bot writes only to its own branch</text>
 <line x1="930.0" y1="280" x2="930.0" y2="293" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="768" y="300" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
-<text x="782" y="323" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Cloudflare Pages publishes the site</text>
-<text x="782" y="341" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">cedricmiller.dev, static files only</text>
-<text x="770" y="380" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb2d4">The site does not route traffic to the lab.</text>
+<rect x="768" y="300" width="324" height="54" rx="10" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
+<text x="782" y="323" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">I choose the dated examples</text>
+<text x="782" y="341" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">Edited into the pages by hand</text>
+<line x1="930.0" y1="356" x2="930.0" y2="369" stroke="#b5c3df" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="768" y="376" width="324" height="54" rx="10" fill="#172440" stroke="#3d5a8c" stroke-width="1.5"/>
+<text x="782" y="399" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#eef4ff" font-weight="bold">Static portfolio</text>
+<text x="782" y="417" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">cedricmiller.dev, separate from the lab</text>
+<text x="770" y="456" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb2d4">The site does not route traffic to the lab.</text>
 <rect x="24" y="654" width="34" height="16" rx="5" fill="#172440" stroke="#65c8ff" stroke-width="2"/>
 <text x="68" y="667" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b5c3df">A person decides</text>
 <rect x="224" y="654" width="34" height="16" rx="5" fill="#172440" stroke="#ffc861" stroke-width="2"/>
