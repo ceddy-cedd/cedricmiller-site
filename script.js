@@ -1,6 +1,6 @@
 /* cedricmiller.dev
    Everything here is an enhancement. With scripts off, the clocks stay hidden,
-   the evidence links go to the case study, and the decision table is still shown. */
+   the evidence links go to the case study, and the decision rules are shown open. */
 (function () {
   "use strict";
 
@@ -157,7 +157,7 @@
       if (approval === "missing") {
         reasons.push("No approval is recorded for this change.");
       } else if (approval === "older") {
-        reasons.push("The approval describes commit A. Commit B is what would be merged, and nobody has reviewed it.");
+        reasons.push("Approval is recorded for commit A. Commit B needs its own approval.");
       }
 
       if (checkedOn === "older") {
@@ -188,7 +188,39 @@
     render();
   }
 
+  /* ---------- Disclosures ---------- */
+
+  // Markup ships open where the content is the no-script fallback; with scripts on it starts closed.
+  // A link that points at a disclosure, or at something inside one, opens it.
+  function setupDisclosures() {
+    function target() {
+      var id = window.location.hash.slice(1);
+      return id ? document.getElementById(id) : null;
+    }
+
+    function reveal(el) {
+      for (var node = el; node; node = node.parentElement) {
+        if (node.tagName === "DETAILS") node.open = true;
+      }
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("details[data-collapse-with-script]"), function (d) {
+      d.open = false;
+    });
+
+    function sync() {
+      var el = target();
+      if (!el) return;
+      reveal(el);
+      el.scrollIntoView();
+    }
+
+    window.addEventListener("hashchange", sync);
+    sync();
+  }
+
   setupClocks();
   setupProofDialog();
   setupCommitSim();
+  setupDisclosures(); // last, so content shown above has its final height before scrolling
 })();

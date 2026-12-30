@@ -51,15 +51,15 @@
           <h1>Cedric Miller</h1>
           <p class="role">Security Engineer <span aria-hidden="true">|</span> DevSecOps &amp; Cloud Security</p>
           <p class="lead">
-            I build security checks into software delivery and help teams control how their applications access
-            cloud resources.
+            I secure cloud access and software delivery. At DecisionPoint, I scoped AWS access for build pipelines
+            across four programs.
           </p>
           <p class="credentials">TS/SCI Clearance <span aria-hidden="true">&middot;</span> CompTIA Security+</p>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="/resume.html">View experience</a>
-            <a class="btn btn-secondary" href="/projects.html">Explore projects</a>
             <a class="btn btn-secondary" href="/assets/CedricMillerResume.pdf">Download r&eacute;sum&eacute; (PDF)</a>
+            <a class="btn btn-secondary" href="/projects.html">Explore projects</a>
           </div>
 
           <ul class="contact-row">
@@ -98,11 +98,11 @@
           <ul class="work-list">
             <li>
               <p class="work-org">DecisionPoint</p>
-              <p>Scoped temporary AWS access for build pipelines across four programs.</p>
+              <p>I made a passing container scan a requirement for signing nonproduction images.</p>
             </li>
             <li>
               <p class="work-org">Amazon Web Services</p>
-              <p>Automated certificate monitoring for more than 1,000 service endpoints.</p>
+              <p>Automated certificate monitoring for 1,000+ service endpoints.</p>
             </li>
           </ul>
           <p class="card-link"><a href="/resume.html">See all experience</a></p>
@@ -116,16 +116,6 @@
           <p class="eyebrow">A decision from current work</p>
           <h2 id="scan-example">When a scan fails, what happens next?</h2>
           <div class="example-grid">
-            <div>
-              <p class="prose">
-                A failed container scan could still let an image get signed. I changed our shared GitLab policy so
-                a failed scan stops signing and developers can still read the report.
-              </p>
-              <p class="meta">
-                DecisionPoint, shared GitLab CI/CD policy for nonproduction images.
-                <a href="/resume.html#decisionpoint">More from this role</a>
-              </p>
-            </div>
             <dl class="before-after">
               <div>
                 <dt>Before</dt>
@@ -136,6 +126,10 @@
                 <dd>The scan fails. Signing is skipped. The report stays readable.</dd>
               </div>
             </dl>
+            <p class="meta">
+              DecisionPoint, shared GitLab CI/CD policy for nonproduction images.
+              <a href="/resume.html#decisionpoint">More from this role</a>
+            </p>
           </div>
         </article>
       </div>
@@ -171,11 +165,12 @@
             <h3>Jarvis</h3>
             <p class="question">When can an automated workflow accept a result?</p>
             <p>
-              I directed AI-assisted development of a check that confirms the person reviewing a change and the
-              automated tests evaluated the same version. Three short examples, with fictional data.
+              I designed checks for an AI-assisted workflow that match approvals to code changes, validate worker
+              submissions and flag security assessments for human review.
             </p>
             <div class="btn-row">
-              <a class="btn btn-primary" href="/projects.html#jarvis">See the three examples</a>
+              <a class="btn btn-primary" href="/projects.html#jarvis-commit">Try the commit example</a>
+              <a class="btn btn-secondary" href="/projects.html#jarvis">Read the Jarvis case study</a>
             </div>
           </article>
         </div>
@@ -202,7 +197,8 @@
             </div>
             <div class="proof-actions">
               <a class="btn btn-secondary proof-open" href="/projects.html#evidence-pipeline"
-                data-proof-key="pipeline">Explain</a>
+                data-proof-key="pipeline">Explain<span
+                  class="visually-hidden"> build and scan workflow</span></a>
               <a class="btn btn-secondary proof-source"
                 href="https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L45-L104"
                 target="_blank" rel="noopener noreferrer">View build and publish workflow <span class="ext"
@@ -210,9 +206,9 @@
             </div>
             <div class="proof-detail" hidden>
               <p>
-                On each push to main, GitHub Actions builds the image, writes a software inventory, scans the image,
-                and only then publishes and signs it. One Trivy step fails the job when it finds a critical
-                vulnerability that already has a fix, so that image is never pushed.
+                On each push to main, GitHub Actions builds the image, writes a software inventory and scans the image.
+                One Trivy step fails the job when it finds a critical vulnerability that already has a fix, so that
+                image is never pushed. Signing is a later step, after the push.
               </p>
               <p>This link shows how the workflow is configured. It is not the result of a particular run.</p>
             </div>
@@ -226,7 +222,8 @@
             </div>
             <div class="proof-actions">
               <a class="btn btn-secondary proof-open" href="/projects.html#evidence-sbom"
-                data-proof-key="sbom">Explain</a>
+                data-proof-key="sbom">Explain<span
+                  class="visually-hidden"> software inventory</span></a>
               <a class="btn btn-secondary proof-source"
                 href="https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L52-L58"
                 target="_blank" rel="noopener noreferrer">View SBOM generation step <span class="ext"
@@ -249,7 +246,8 @@
             </div>
             <div class="proof-actions">
               <a class="btn btn-secondary proof-open" href="/projects.html#evidence-image-signing"
-                data-proof-key="image_signing">Explain</a>
+                data-proof-key="image_signing">Explain<span
+                  class="visually-hidden"> image signing</span></a>
               <a class="btn btn-secondary proof-source"
                 href="https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L97-L104"
                 target="_blank" rel="noopener noreferrer">View digest signing step <span class="ext"
@@ -257,14 +255,10 @@
             </div>
             <div class="proof-detail" hidden>
               <p>
-                After the push, the workflow uses Crane to look up the image&rsquo;s digest and signs that digest
-                with Cosign. It signs with the workflow&rsquo;s own GitHub Actions identity, so there is no stored
-                signing key.
+                After the image is pushed, the workflow resolves its digest and runs Cosign with the workflow&rsquo;s own
+                GitHub Actions identity, so there is no stored signing key.
               </p>
-              <p>
-                This shows how signing is configured. It does not show that anything checks the signature before a
-                deployment.
-              </p>
+              <p>The lab deployment does not independently check that signature.</p>
             </div>
           </li>
 
@@ -276,7 +270,8 @@
             </div>
             <div class="proof-actions">
               <a class="btn btn-secondary proof-open" href="/projects.html#evidence-dev-auto-update"
-                data-proof-key="dev_auto_update">Explain</a>
+                data-proof-key="dev_auto_update">Explain<span
+                  class="visually-hidden"> development update</span></a>
               <a class="btn btn-secondary proof-source"
                 href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/ad3807d0109fd58ba2f5c0669922be135782f2b0"
                 target="_blank" rel="noopener noreferrer">View development manifest update <span class="ext"
@@ -300,7 +295,8 @@
             </div>
             <div class="proof-actions">
               <a class="btn btn-secondary proof-open" href="/projects.html#evidence-prod-promotion"
-                data-proof-key="prod_promotion">Explain</a>
+                data-proof-key="prod_promotion">Explain<span
+                  class="visually-hidden"> production promotion</span></a>
               <a class="btn btn-secondary proof-source"
                 href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops/commit/2dc0918c42c0b507bf2d9d9884a6f506ad5437a5"
                 target="_blank" rel="noopener noreferrer">View production digest promotion <span class="ext"
@@ -337,8 +333,7 @@
           <article class="card">
             <h3>Cloud &amp; identity</h3>
             <ul class="tag-group">
-              <li class="tag tag-with-icon"><img class="tag-logo" src="/assets/icons/aws.svg" alt="" width="18"
-                  height="18" />AWS GovCloud</li>
+              <li class="tag">AWS GovCloud</li>
               <li class="tag">EKS</li>
               <li class="tag">ECR</li>
               <li class="tag">IAM</li>
@@ -354,14 +349,11 @@
             <h3>Secure delivery</h3>
             <ul class="tag-group">
               <li class="tag">GitLab CI/CD</li>
-              <li class="tag tag-with-icon"><img class="tag-logo" src="/assets/icons/jenkins.svg" alt="" width="18"
-                  height="18" />Jenkins</li>
-              <li class="tag tag-with-icon"><img class="tag-logo" src="/assets/icons/tekton.svg" alt="" width="18"
-                  height="18" />Tekton</li>
+              <li class="tag">Jenkins</li>
+              <li class="tag">Tekton</li>
               <li class="tag tag-with-icon"><img class="tag-logo" src="/assets/icons/kubernetes.svg" alt=""
                   width="18" height="18" />Kubernetes</li>
-              <li class="tag tag-with-icon"><img class="tag-logo" src="/assets/icons/openshift.svg" alt=""
-                  width="18" height="18" />OpenShift</li>
+              <li class="tag">OpenShift</li>
               <li class="tag">Helm</li>
               <li class="tag tag-with-icon"><img class="tag-logo" src="/assets/icons/docker.svg" alt="" width="18"
                   height="18" />Docker</li>

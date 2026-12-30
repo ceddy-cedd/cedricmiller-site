@@ -74,40 +74,16 @@
         <h2 class="project-title" id="k3s-heading">K3s Resume Platform</h2>
         <p class="question question-lg">Why development reached build 21 while production stayed on build 16</p>
 
-        <div class="intro-grid">
         <div class="prose">
           <p>
-            I built a FastAPI r&eacute;sum&eacute; and RSS reader to practice releasing software in my Kubernetes
-            home lab. I wanted new builds to reach development automatically while keeping control of what I
-            promoted. Flux updated the development manifest as new numbered builds appeared. For the lab&rsquo;s
-            production namespace, I selected an image and pinned its digest in Git.
+            I built a FastAPI r&eacute;sum&eacute; and RSS reader to practice releasing software in my K3s home lab. The
+            release decision: new numbered builds reach development automatically, but the lab&rsquo;s production
+            namespace changes only when I pin an image digest in Git.
           </p>
           <p>
-            In April 2026, I promoted build 16. By April 22, development pointed to build 21 and the production
-            manifest still referenced the image I had selected. The Git history lets a reviewer trace both
-            decisions.
+            I promoted build 16. By April 22, 2026, development pointed to build 21 and production still referenced
+            the image I had chosen.
           </p>
-        </div>
-        <aside class="card facts" aria-label="K3s Resume Platform at a glance">
-          <dl class="facts-list">
-            <div>
-              <dt>Where it runs</dt>
-              <dd>A K3s cluster in my home lab</dd>
-            </div>
-            <div>
-              <dt>Application</dt>
-              <dd>FastAPI r&eacute;sum&eacute; page and RSS reader, in Docker</dd>
-            </div>
-            <div>
-              <dt>Build and publish</dt>
-              <dd>GitHub Actions, Syft, Trivy, Cosign, GHCR</dd>
-            </div>
-            <div>
-              <dt>Deploy</dt>
-              <dd>Flux CD, with production pinned by image digest</dd>
-            </div>
-          </dl>
-        </aside>
         </div>
 
         <h3 id="k3s-timeline">Three commits tell the story</h3>
@@ -140,7 +116,10 @@
                   aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
           </li>
         </ol>
-        <p class="fine-print">Each date is the date of the Git change in UTC.</p>
+        <p class="scope-note">
+          These April 2026 commits show the intended state of my K3s homelab. Production refers to a lab namespace.
+          This portfolio is hosted separately. Dates are in UTC.
+        </p>
 
         <article class="card callout">
           <p class="eyebrow">Troubleshooting</p>
@@ -156,42 +135,68 @@
                 aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </article>
 
-        <h3 id="k3s-how">How it fits together</h3>
-        <p class="prose">
-          Three flows that are easy to blur together, kept apart: building the image, deploying it in the lab, and
-          publishing this website.
-        </p>
+        <p class="next-project"><a href="#jarvis">Next project: Jarvis, on when to accept an automated result
+            <span aria-hidden="true">&darr;</span></a></p>
 
-        <figure class="diagram">
+        <h3 id="k3s-how">How it fits together</h3>
+        <p class="prose">Building the image, deploying it in the lab and publishing this website are separate flows.</p>
+
+        <aside class="card facts facts-wide" aria-label="K3s Resume Platform at a glance">
+          <dl class="facts-list">
+            <div>
+              <dt>Where it runs</dt>
+              <dd>A K3s cluster in my home lab</dd>
+            </div>
+            <div>
+              <dt>Application</dt>
+              <dd>FastAPI r&eacute;sum&eacute; page and RSS reader, in Docker</dd>
+            </div>
+            <div>
+              <dt>Build and publish</dt>
+              <dd>GitHub Actions, Syft, Trivy, Cosign, GHCR</dd>
+            </div>
+            <div>
+              <dt>Deploy</dt>
+              <dd>Flux CD, with production pinned by image digest</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <figure class="diagram diagram-wide">
           <picture>
             <source media="(min-width: 1200px)" srcset="/assets/k3s-delivery-flow.svg" width="1116" height="682" />
-            <img src="/assets/k3s-delivery-flow-narrow.svg" width="360" height="1692"
-              alt="Diagram of three separate flows: application delivery in GitHub Actions, deployment in the home lab with Flux, and publication of this website. The same steps are listed in text below." />
+            <img src="/assets/k3s-delivery-flow-narrow.svg" width="360" height="1808" loading="lazy"
+              alt="Diagram of three separate flows: application delivery in GitHub Actions, deployment in the home lab with Flux, and publication of this website. The same steps are written out in the sections below." />
           </picture>
-          <figcaption>
-            Delivery, lab deployment and website publication for the K3s Resume Platform. The steps are written out
-            below.
-          </figcaption>
+          <figcaption>Delivery, lab deployment and website publication for the K3s Resume Platform.</figcaption>
         </figure>
 
+        <details class="disclosure diagram-phone">
+          <summary>Show the delivery diagram</summary>
+          <figure class="diagram">
+            <img src="/assets/k3s-delivery-flow-narrow.svg" width="360" height="1808" loading="lazy"
+              alt="Diagram of three separate flows: application delivery in GitHub Actions, deployment in the home lab with Flux, and publication of this website. The same steps are written out in the sections below." />
+          </figure>
+        </details>
+
         <div class="flow-text">
-          <section aria-labelledby="flow-1">
-            <h4 id="flow-1"><span class="flow-num" aria-hidden="true">1</span> Application delivery</h4>
+          <details class="disclosure" id="flow-1">
+            <summary><span class="flow-num" aria-hidden="true">1</span> Application delivery, step by step</summary>
             <p class="meta">GitHub Actions, on each push to main</p>
             <ol>
               <li>Build the image on the runner. Nothing is published yet.</li>
               <li>Syft writes an SPDX inventory of the image, kept with the workflow run.</li>
               <li>Trivy reports high and critical findings. Both scans ignore issues that have no fix yet.</li>
-              <li>If Trivy finds a fixable critical vulnerability, the job fails here and nothing is pushed.</li>
+              <li>Fixable critical finding? <strong>Yes &rarr; stop.</strong> The job fails and nothing is pushed.
+                <strong>No &rarr; push.</strong></li>
               <li>Push the image to GHCR, tagged with the commit hash and a build number.</li>
-              <li>Crane resolves the image digest and Cosign signs that digest with the workflow&rsquo;s GitHub
-                Actions identity.</li>
+              <li>After the image is pushed, the workflow resolves its digest and runs Cosign. The lab deployment
+                does not independently check that signature.</li>
             </ol>
-            <p class="meta">No step verifies the signature at deploy time.</p>
-          </section>
+          </details>
 
-          <section aria-labelledby="flow-2">
-            <h4 id="flow-2"><span class="flow-num" aria-hidden="true">2</span> Lab deployment</h4>
+          <details class="disclosure" id="flow-2">
+            <summary><span class="flow-num" aria-hidden="true">2</span> Lab deployment, step by step</summary>
             <p class="meta">Flux CD on a K3s home lab</p>
             <ol>
               <li><strong>Development, automatic.</strong> Flux finds a higher build number, commits a one-line
@@ -200,19 +205,17 @@
                 production manifest, and the cluster reconciles to that digest.</li>
             </ol>
             <p class="meta">Nothing is promoted from development to production automatically.</p>
-          </section>
+          </details>
 
-          <section aria-labelledby="flow-3">
-            <h4 id="flow-3"><span class="flow-num" aria-hidden="true">3</span> Website publication</h4>
-            <p class="meta">A separate static site</p>
-            <ol>
-              <li>When the application workflow succeeds, a bot prepares an evidence branch in the website
-                repository.</li>
-              <li>I review the proposed change and merge it. The bot writes only to its own branch.</li>
-              <li>Cloudflare Pages publishes the site as static files.</li>
-            </ol>
+          <details class="disclosure" id="flow-3">
+            <summary><span class="flow-num" aria-hidden="true">3</span> Website publication, step by step</summary>
+            <p class="meta">A static portfolio, separate from the lab</p>
+            <p>
+              A successful build prepares an evidence update. I review the proposed changes and choose which dated
+              examples to publish on the site.
+            </p>
             <p class="meta">This website does not route traffic to the lab.</p>
-          </section>
+          </details>
         </div>
 
         <!-- Maintenance: the five entries below (and their short versions on index.html) are curated and dated by hand.
@@ -229,11 +232,10 @@
             <h4>Build and scan workflow</h4>
             <p class="proof-date">Workflow file as of April 22, 2026 (UTC)</p>
             <p>
-              On each push to main, GitHub Actions builds the image, writes a software inventory, scans the image,
-              and only then publishes and signs it. One Trivy step fails the job when it finds a critical
-              vulnerability that already has a fix, so that image is never pushed.
+              Build, inventory, scan, then push. One Trivy step fails the job on a critical vulnerability that already
+              has a fix, so that image is never pushed.
             </p>
-            <p class="limits"><strong>What this shows:</strong> how the workflow is configured, not the result of
+<p class="limits"><strong>What this shows:</strong> how the workflow is configured, not the result of
               a particular run.</p>
             <ul class="link-list">
               <li><a
@@ -252,11 +254,8 @@
           <article class="card evidence" id="evidence-sbom">
             <h4>Software inventory</h4>
             <p class="proof-date">Workflow file as of April 22, 2026 (UTC)</p>
-            <p>
-              The workflow runs Syft against the image it has just built and saves the result, an SPDX list of what
-              the image contains, with the workflow run.
-            </p>
-            <p class="limits"><strong>What this shows:</strong> the generation step only. It does not offer an
+            <p>Syft writes an SPDX list of what the image contains and saves it with the workflow run.</p>
+<p class="limits"><strong>What this shows:</strong> the generation step only. It does not offer an
               inventory file to download.</p>
             <ul class="link-list">
               <li><a
@@ -271,12 +270,11 @@
             <h4>Image signing</h4>
             <p class="proof-date">Workflow file as of April 22, 2026 (UTC)</p>
             <p>
-              After the push, the workflow uses Crane to look up the image&rsquo;s digest and signs that digest
-              with Cosign. It signs with the workflow&rsquo;s own GitHub Actions identity, so there is no stored
-              signing key.
+              After the image is pushed, the workflow resolves its digest and runs Cosign with the workflow&rsquo;s own
+              GitHub Actions identity. No signing key is stored.
             </p>
-            <p class="limits"><strong>What this shows:</strong> how signing is configured. It does not show that
-              anything checks the signature before a deployment.</p>
+<p class="limits"><strong>What this shows:</strong> how signing is configured. The lab deployment does not
+              independently check that signature.</p>
             <ul class="link-list">
               <li><a
                   href="https://github.com/ceddy-cedd/k3s-resume-platform/blob/67221b4448c3c647f921174b166c093fc806459a/.github/workflows/docker-build.yml#L97-L104"
@@ -290,11 +288,10 @@
             <h4>Development update</h4>
             <p class="proof-date">Git change on April 22, 2026 (UTC)</p>
             <p>
-              Flux watches the registry for numbered build tags. When build 21 appeared, Flux committed a one-line
-              change to the development manifest, from build 20 to build 21. The commit is authored by the Flux
-              bot, not by me.
+              When build 21 appeared, Flux committed a one-line change to the development manifest, from build 20 to
+              build 21. The Flux bot authored it, not me.
             </p>
-            <p class="limits"><strong>What this shows:</strong> one recorded change. It does not describe what the
+<p class="limits"><strong>What this shows:</strong> one recorded change. It does not describe what the
               lab is running today.</p>
             <ul class="link-list">
               <li><a
@@ -309,10 +306,10 @@
             <h4>Production promotion</h4>
             <p class="proof-date">Git change on April 16, 2026 (UTC)</p>
             <p>
-              The lab&rsquo;s production namespace does not follow new builds. I chose build 16 and committed its
-              sha256 digest to the production manifest, replacing the digest that was pinned before.
+              I chose build 16 and committed its sha256 digest to the production-namespace manifest, replacing the
+              digest that was pinned before.
             </p>
-            <p class="limits"><strong>What this shows:</strong> the exact promotion change. A digest identifies
+<p class="limits"><strong>What this shows:</strong> the exact promotion change. A digest identifies
               one image, so a later push to the registry cannot change what this manifest points to.</p>
             <ul class="link-list">
               <li><a
@@ -324,7 +321,7 @@
           </article>
         </div>
 
-        <div class="two-col">
+        <div class="policy-card">
           <article class="card">
             <h3>Image policies for production</h3>
             <p>
@@ -337,19 +334,6 @@
                 href="https://github.com/ceddy-cedd/k3s-resume-platform-gitops/tree/ad3807d0109fd58ba2f5c0669922be135782f2b0/clusters/my-cluster/policies/kyverno"
                 target="_blank" rel="noopener noreferrer">View Kyverno policy definitions <span class="ext"
                   aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
-          </article>
-
-          <article class="card">
-            <h3>What this project does not claim</h3>
-            <ul class="clean-list">
-              <li>There is no public demo. The application ran in my home lab, and this website is a separate static
-                site.</li>
-              <li>The workflow signs each image it publishes. Nothing in these repositories verifies a signature before
-                deployment.</li>
-              <li>The evidence is dated April 2026. It is a record, not a live status page.</li>
-              <li>&ldquo;Production&rdquo; means a namespace in the lab. It is unrelated to any employer&rsquo;s
-                infrastructure.</li>
-            </ul>
           </article>
         </div>
 
@@ -374,16 +358,13 @@
         <div class="intro-grid">
         <div class="prose">
           <p>
-            I directed AI-assisted development of a workflow that checks whether the person reviewing a change and
-            the automated tests evaluated the same version. I also designed checks for who can submit a task result
-            and when a security assessment needs a human decision.
+            I directed AI-assisted development of a workflow that checks whether a reviewer and the automated tests
+            looked at the same version. I also designed checks for who can submit a task result and when a security
+            assessment needs a human decision.
           </p>
-          <p>
-            Jarvis is private, so there is no repository to link. The three examples below are separate pieces of
-            work, shown with fictional values. Nothing on this page calls a backend or an AI service.
-          </p>
+          <p>Jarvis is private, so there is no repository to link. The three examples use fictional values.</p>
         </div>
-        <aside class="card facts" aria-label="Jarvis at a glance">
+        <aside class="card facts facts-compact" aria-label="Jarvis at a glance">
           <dl class="facts-list">
             <div>
               <dt>Status</dt>
@@ -411,20 +392,48 @@
           <h3 id="jarvis-commit-heading">Reviewing the right code</h3>
           <div class="prose">
             <p>
-              A merge once went through before its checks had finished. That raised a plain question: when a person
-              approves a change and the automated checks pass, are they describing the same code?
-            </p>
-            <p>
-              I directed AI-assisted development of a Python check that answers it. The check compares three
-              things: the commit the reviewer approved, the commit the GitHub Actions checks ran on, and the commit
-              about to be merged.
-            </p>
-            <p>
-              Here is why the commit matters. A reviewer approves commit A. Someone then pushes commit B. The
-              approval still exists, but it describes A. Nothing about it says anyone looked at B.
+              A merge once went through before its checks had finished. I directed AI-assisted development of a Python
+              check that compares three things: the commit the reviewer approved, the commit the GitHub Actions checks
+              ran on, and the commit about to be merged.
             </p>
           </div>
 
+          <div class="sim" id="commit-sim" hidden>
+            <h4 id="sim-heading">Try it: what changed after approval?</h4>
+            <p>Commit <span class="chip chip-b">B</span> is about to be merged. Commit <span
+                class="chip chip-a">A</span> is the one before it.</p>
+
+            <div class="sim-controls">
+              <fieldset>
+                <legend>The approval is</legend>
+                <label><input type="radio" name="sim-approval" value="current" checked /> <span>for commit
+                    B</span></label>
+                <label><input type="radio" name="sim-approval" value="older" /> <span>for commit A</span></label>
+                <label><input type="radio" name="sim-approval" value="missing" /> <span>missing</span></label>
+              </fieldset>
+              <fieldset>
+                <legend>The checks ran on</legend>
+                <label><input type="radio" name="sim-checked" value="current" checked /> <span>commit
+                    B</span></label>
+                <label><input type="radio" name="sim-checked" value="older" /> <span>commit A</span></label>
+              </fieldset>
+              <fieldset>
+                <legend>The checks</legend>
+                <label><input type="radio" name="sim-result" value="passed" checked /> <span>passed</span></label>
+                <label><input type="radio" name="sim-result" value="failed" /> <span>failed</span></label>
+                <label><input type="radio" name="sim-result" value="running" /> <span>are still
+                    running</span></label>
+              </fieldset>
+            </div>
+
+            <div class="sim-output" id="sim-output" role="status" aria-live="polite">
+              <p class="sim-verdict"><span class="outcome" id="sim-verdict"></span></p>
+              <ul class="sim-reasons" id="sim-reasons"></ul>
+            </div>
+          </div>
+
+          <details class="disclosure rules" data-collapse-with-script open>
+            <summary>Walkthrough and every rule</summary>
           <ol class="steps">
             <li>
               <span class="step-label">Step 1</span>
@@ -436,12 +445,12 @@
             </li>
             <li class="step-warn">
               <span class="step-label">Step 3</span>
-              The approval still points at <span class="chip chip-a">A</span>. Nobody has reviewed
-              <span class="chip chip-b">B</span>.
+              Approval is recorded for commit <span class="chip chip-a">A</span>. Commit
+              <span class="chip chip-b">B</span> needs its own approval.
             </li>
           </ol>
 
-          <div class="table-wrap" role="region" aria-labelledby="decision-caption" tabindex="0">
+          <section class="table-wrap" aria-labelledby="decision-caption" tabindex="0">
             <table class="decision-table">
               <caption id="decision-caption">How the example decides</caption>
               <thead>
@@ -479,48 +488,11 @@
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div class="sim" id="commit-sim" hidden>
-            <h4 id="sim-heading">Try it: what changed after approval?</h4>
-            <p class="meta">
-              An illustrative simulation with fictional commits. It runs in your browser and has no backend.
-            </p>
-            <p>Commit <span class="chip chip-b">B</span> is about to be merged. Commit <span
-                class="chip chip-a">A</span> is the one before it.</p>
-
-            <div class="sim-controls">
-              <fieldset>
-                <legend>The approval is</legend>
-                <label><input type="radio" name="sim-approval" value="current" checked /> <span>for commit
-                    B</span></label>
-                <label><input type="radio" name="sim-approval" value="older" /> <span>for commit A</span></label>
-                <label><input type="radio" name="sim-approval" value="missing" /> <span>missing</span></label>
-              </fieldset>
-              <fieldset>
-                <legend>The checks ran on</legend>
-                <label><input type="radio" name="sim-checked" value="current" checked /> <span>commit
-                    B</span></label>
-                <label><input type="radio" name="sim-checked" value="older" /> <span>commit A</span></label>
-              </fieldset>
-              <fieldset>
-                <legend>The checks</legend>
-                <label><input type="radio" name="sim-result" value="passed" checked /> <span>passed</span></label>
-                <label><input type="radio" name="sim-result" value="failed" /> <span>failed</span></label>
-                <label><input type="radio" name="sim-result" value="running" /> <span>are still
-                    running</span></label>
-              </fieldset>
-            </div>
-
-            <div class="sim-output" id="sim-output" role="status" aria-live="polite">
-              <p class="sim-verdict"><span class="outcome" id="sim-verdict"></span></p>
-              <ul class="sim-reasons" id="sim-reasons"></ul>
-            </div>
-          </div>
+          </section>
+          </details>
 
           <p class="fine-print">
-            A simplified illustration of a custom workflow check. It is not a live merge endpoint and not a claim
-            of server-enforced protection.
+            Illustration with fictional commits. It is not a live merge control or server-enforced protection.
           </p>
         </article>
 
@@ -560,7 +532,7 @@
           </ol>
 
           <p class="fine-print">
-            An illustrative timeline with fictional workers and times. It is not a log from a real system.
+            Illustrative timeline with fictional workers and times.
           </p>
         </article>
 
