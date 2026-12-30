@@ -1,70 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume | Cedric Miller</title>
-  <meta
-    name="description"
-    content="Resume summary and technical focus for Cedric Miller."
-  />
+  <title>Experience &amp; R&eacute;sum&eacute; | Cedric Miller</title>
+  <meta name="description"
+    content="Cedric Miller's experience as a security engineer at DecisionPoint, Xfinion, VTG, Amazon Web Services and Northrop Grumman, with skills, education and a PDF résumé." />
   <link rel="canonical" href="https://cedricmiller.dev/resume.html" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070d18" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Cedric Miller" />
+  <meta property="og:title" content="Experience &amp; R&eacute;sum&eacute; | Cedric Miller" />
+  <meta property="og:description"
+    content="Security engineering experience across U.S. defense programs and Amazon Web Services, with a PDF résumé." />
+  <meta property="og:url" content="https://cedricmiller.dev/resume.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/script.js"></script>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/">Cedric Miller</a>
+      <div class="brand-group">
+        <a class="brand" href="/">Cedric Miller</a>
+        <p class="clocks" id="clocks" hidden>
+          <span class="clock clock-visitor">Your time <span id="visitor-time"></span></span>
+          <span class="clock clock-cedric"><span class="clock-label-wide">Cedric&rsquo;s time</span><span
+              class="clock-label-narrow">Pacific time</span> <span id="cedric-time"></span></span>
+        </p>
+      </div>
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/projects.html">Projects</a>
-        <a href="/resume.html">Resume</a>
-        <a href="/contact.html">Contact</a>
+        <a href="/resume.html" aria-current="page">R&eacute;sum&eacute;</a>
+        <a class="nav-cta" href="/contact.html">Contact me</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="section">
-    <div class="container">
-      <h1>Resume</h1>
+  <main id="main">
+    <section class="section page-intro">
+      <div class="container">
+        <div class="resume-head">
+          <div>
+            <h1>Experience</h1>
+            <p class="role">Security Engineer <span aria-hidden="true">|</span> DevSecOps &amp; Cloud Security</p>
+            <p class="lead">
+              Security engineer with 5+ years of experience securing cloud infrastructure, software delivery
+              pipelines and mission-critical applications across Amazon Web Services and U.S. defense programs.
+            </p>
+            <p class="credentials">TS/SCI Clearance <span aria-hidden="true">&middot;</span> CompTIA Security+</p>
+          </div>
+          <div class="resume-actions">
+            <a class="btn btn-primary" href="/assets/CedricMillerResume.pdf">Download r&eacute;sum&eacute; (PDF)</a>
+            <p class="meta">Two pages. The PDF and this page describe the same roles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <article class="card">
-        <h2>Professional Summary</h2>
-        <p>
-          Security and DevSecOps-focused engineer with hands-on experience in CI/CD workflows,
-          GitOps deployments, Kubernetes-based delivery, cloud-native troubleshooting, artifact security,
-          and production-oriented platform operations.
-        </p>
-      </article>
+    <section class="section section-alt" aria-labelledby="experience-heading">
+      <div class="container">
+        <h2 id="experience-heading">Professional experience</h2>
 
-      <article class="card">
-        <h2>Core Areas</h2>
-        <ul class="clean-list">
-          <li>DevSecOps and CI/CD security</li>
-          <li>Kubernetes and GitOps operations</li>
-          <li>Cloud and container security</li>
-          <li>Software supply chain integrity</li>
-          <li>Deployment policy and platform hardening</li>
-        </ul>
-      </article>
+        <article class="card job" id="decisionpoint">
+          <header class="job-head">
+            <h3>DecisionPoint</h3>
+            <p class="job-title">Security Compliance Engineer</p>
+            <p class="job-dates">Jun 2026 &ndash; Present</p>
+          </header>
+          <ul class="clean-list">
+            <li>Built a shared GitLab CI/CD policy that requires a passing Prisma Cloud scan before Cosign signs
+              nonproduction images with AWS KMS. A failed scan stops signing, and developers can still read the
+              report.</li>
+            <li>Implemented IAM roles for service accounts (IRSA) on Amazon EKS so build pipelines in four programs
+              use temporary credentials. Restricted OIDC trust to named service accounts and limited ECR access to
+              each program&rsquo;s repositories.</li>
+            <li>Built a Python tool for multiple service teams that converts Prisma Cloud scans into CycloneDX VEX
+              reports for eMASS. Verified that 50+ vulnerability findings mapped correctly.</li>
+            <li>Engineered and tested GitLab Runner security policies on Amazon EKS, using Helm, to restrict
+              pipeline workloads to approved container image sources.</li>
+            <li>Fixed certificate trust failures by configuring a shared CA bundle for GitLab scanners and a
+              writable Java trust store for Gradle builds that run in non-root containers.</li>
+          </ul>
+        </article>
 
-      <article class="card">
-        <h2>Resume PDF</h2>
-        <p>You can download my current resume below.</p>
-        <p>
-          <a class="btn btn-primary" href="/assets/CedricMillerResume.pdf">Download Resume PDF</a>
-        </p>
-      </article>
-    </div>
+        <article class="card job" id="xfinion">
+          <header class="job-head">
+            <h3>Xfinion</h3>
+            <p class="job-title">Security Engineer / DevSecOps</p>
+            <p class="job-dates">Oct 2024 &ndash; Jun 2025</p>
+          </header>
+          <ul class="clean-list">
+            <li>Integrated SonarQube and Nexus IQ into existing Jenkins pipelines to block releases that failed code
+              quality or dependency security checks.</li>
+            <li>Ran daily release checks for about 15 application teams, reviewing scan results, artifact integrity
+              and certificate trust before promotion.</li>
+            <li>Created Jenkins jobs to deploy Docker applications to validation and production environments.
+              Resolved scanner, certificate chain and repository access failures on second shift.</li>
+          </ul>
+        </article>
+
+        <article class="card job" id="vtg">
+          <header class="job-head">
+            <h3>VTG</h3>
+            <p class="job-title">Information Systems Security Engineer / DevSecOps</p>
+            <p class="job-dates">May 2023 &ndash; Oct 2024</p>
+          </header>
+          <ul class="clean-list">
+            <li>Helped onboard 12+ applications to a Red Hat OpenShift platform hosting 60+ applications, with
+              separate delivery pipelines for DoD Impact Levels 4 and 6.</li>
+            <li>Worked with the platform engineers who owned Tekton to define release checks, and reviewed Coverity
+              and CodeDX findings against applicable STIG requirements.</li>
+            <li>Traced deployment failures through OpenShift logs and artifact history. Coordinated fixes with
+              application and platform teams to help 8+ applications meet release requirements.</li>
+          </ul>
+        </article>
+
+        <article class="card job" id="aws">
+          <header class="job-head">
+            <h3>Amazon Web Services</h3>
+            <p class="job-title">Cloud Security Engineer</p>
+            <p class="job-dates">Sep 2021 &ndash; Mar 2023</p>
+          </header>
+          <ul class="clean-list">
+            <li>Enhanced a Java service to check LDAP every 15 minutes for fresher POSIX group data. Kept the
+              original source as a fallback when LDAP had no newer membership records.</li>
+            <li>Automated certificate expiration monitoring across 1,000+ service endpoints and added CloudWatch
+              alerts so operations teams could schedule rotations before certificates expired.</li>
+            <li>Investigated access, permission and certificate failures during on-call rotations for AWS Serverless
+              and internal account services, using service logs and CloudWatch to isolate causes.</li>
+            <li>Supported AWS Direct Connect launches in new regions by following build procedures, checking service
+              metadata and reporting deployment issues.</li>
+          </ul>
+        </article>
+
+        <article class="card job" id="northrop-grumman">
+          <header class="job-head">
+            <h3>Northrop Grumman</h3>
+            <p class="job-title">Cyber Analyst (Systems / Software)</p>
+            <p class="job-dates">May 2020 &ndash; Sep 2021</p>
+          </header>
+          <ul class="clean-list">
+            <li>Shadowed security analysts as they reviewed vulnerability findings with developers and evaluated
+              software risks during tool selection.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-heading">
+      <div class="container">
+        <h2 id="more-heading" class="visually-hidden">Projects, internships, education and skills</h2>
+
+        <div class="two-col">
+          <article class="card">
+            <h3>Independent projects</h3>
+            <dl class="simple-list">
+              <div>
+                <dt><a href="/projects.html#k3s">K3s Resume Platform</a> <span class="meta">2026 &ndash;
+                    Present</span></dt>
+                <dd>A GitHub Actions workflow that writes an SBOM with Syft, uses Trivy to block images with fixable
+                  critical vulnerabilities and signs published image digests with Cosign. Flux CD updates the
+                  development environment. Releases in the home lab&rsquo;s production namespace are pinned to
+                  image digests.</dd>
+              </div>
+              <div>
+                <dt><a href="/projects.html#jarvis">Jarvis</a> <span class="meta">Jun 2026 &ndash; Present</span>
+                </dt>
+                <dd>AI-assisted development of a Python merge check that ties human approval and GitHub Actions
+                  results to the exact commit under review, plus checks for worker results and for routing a
+                  security assessment to a person.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <div class="stack">
+            <article class="card">
+              <h3>Education</h3>
+              <dl class="simple-list">
+                <div>
+                  <dt>Grand Canyon University</dt>
+                  <dd>MS in Information Assurance and Cybersecurity</dd>
+                </div>
+                <div>
+                  <dt>San Diego State University</dt>
+                  <dd>BS in Computer Engineering</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card">
+              <h3>Internships</h3>
+              <dl class="simple-list">
+                <div>
+                  <dt>Qualcomm <span class="meta">May 2019 &ndash; Aug 2019</span></dt>
+                  <dd>Software Engineer Intern</dd>
+                </div>
+                <div>
+                  <dt>Mozilla <span class="meta">May 2018 &ndash; Aug 2018</span></dt>
+                  <dd>Software Engineer Intern</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <article class="card skills-card">
+          <h3>Technical skills</h3>
+          <dl class="skills-list">
+            <div>
+              <dt>Cloud &amp; identity</dt>
+              <dd>AWS GovCloud, EKS, ECR, IAM, KMS, STS, CloudWatch, OIDC, LDAP</dd>
+            </div>
+            <div>
+              <dt>Secure delivery</dt>
+              <dd>GitLab CI/CD, Jenkins, Tekton, Kubernetes, OpenShift, Helm, Docker, GitHub Actions</dd>
+            </div>
+            <div>
+              <dt>Application security</dt>
+              <dd>Prisma Cloud, Cosign, SonarQube, Nexus IQ, Coverity, CodeDX, Fortify, STIGs</dd>
+            </div>
+            <div>
+              <dt>Automation &amp; operations</dt>
+              <dd>Python, Java, Bash, Linux, Git, Flux CD, GitOps, incident response</dd>
+            </div>
+          </dl>
+        </article>
+
+        <div class="btn-row btn-row-center">
+          <a class="btn btn-primary" href="/assets/CedricMillerResume.pdf">Download r&eacute;sum&eacute; (PDF)</a>
+          <a class="btn btn-secondary" href="/contact.html">Contact me</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© Cedric Miller</p>
-      <p><a href="/contact.html">Contact</a></p>
+      <div>
+        <p class="footer-name">Cedric Miller</p>
+        <p>Security Engineer, DevSecOps &amp; Cloud Security</p>
+      </div>
+      <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:cedric7m@yahoo.com">cedric7m@yahoo.com</a></li>
+        <li><a href="https://www.linkedin.com/in/cedric-miller2020/" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/ceddy-cedd" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="/assets/CedricMillerResume.pdf">R&eacute;sum&eacute; (PDF)</a></li>
+      </ul>
+      </nav>
     </div>
   </footer>
 </body>
+
 </html>
